@@ -1,38 +1,49 @@
-name: Deploy navigation page
+name: Deploy to Cloudflare Pages
 
 on:
   push:
     branches: ["main"]
+  repository_dispatch:
+    types: ["deploy-pages"]
   workflow_dispatch:
 
+concurrency:
+  group: cloudflare-pages-deploy
+  cancel-in-progress: false
+
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout navigation site
         uses: actions/checkout@v4
 
-      - name: Prepare static output
+      - name: Clone upstream tracker outputs
         run: |
-          mkdir -p public
-          cp index.html public/
-          if [ -f CNAME ]; then
-            cp CNAME public/
-          fi
+          git clone --depth 1 https://github.com/lyqgzbl/wuwa-achievement.git "${RUNNER_TEMP}/wuwa-achievement"
+          git clone --depth 1 https://github.com/lyqgzbl/wuwa-quest-tracker.git "${RUNNER_TEMP}/wuwa-quest-tracker"
+
+      - name: Assemble static site
+        run: |
+          DIST_DIR="${RUNNER_TEMP}/dist"
+          rm -rf "${DIST_DIR}"
+          mkdir -p "${DIST_DIR}/achievement" "${DIST_DIR}/quest"
+          cp index.html "${DIST_DIR}/"
           for asset in *.ico *.png *.webmanifest; do
             if [ -f "$asset" ]; then
-              cp "$asset" public/
+              cp "$asset" "${DIST_DIR}/"
             fi
           done
+          cp "${RUNNER_TEMP}/wuwa-achievement/docs/achievement_tracker_zh.html" "${DIST_DIR}/achievement/index.html"
+          cp "${RUNNER_TEMP}/wuwa-quest-tracker/docs/quest_tracker_zh.html" "${DIST_DIR}/quest/index.html"
+          ls -la "${DIST_DIR}" "${DIST_DIR}/achievement" "${DIST_DIR}/quest"
 
-      - name: Deploy to Pages branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          publish_branch: gh-pages
-          keep_files: true
-          commit_message: "deploy: sync navigation page from main"
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy ${{ runner.temp }}/dist --project-name=wuwa-pages --branch=main

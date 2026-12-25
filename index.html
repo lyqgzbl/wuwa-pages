@@ -1,169 +1,762 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="auto">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鸣潮辅助工具合集</title>
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#b19ffb">
-    <style>
-        :root {
-            /* Light mode variables matching Apple Design */
-            --bg: #f5f5f7;
-            --text: #1d1d1f;
-            --text-muted: #86868b;
-            --card-bg: #ffffff;
-            --card-hover: #ffffff;
-            --border: rgba(0, 0, 0, 0.08);
-            --accent: #0066cc;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
-            color-scheme: light;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鸣潮辅助工具合集</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#b19ffb" />
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #eef2f8;
+      --text: #111827;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --blob-a: rgba(96, 165, 250, 0.36);
+      --blob-b: rgba(177, 159, 251, 0.40);
+      --blob-c: rgba(103, 232, 249, 0.30);
+      --ribbon: rgba(255, 255, 255, 0.48);
+      --glass-bg: rgba(255, 255, 255, 0.46);
+      --glass-bg-hover: rgba(255, 255, 255, 0.60);
+      --glass-border: rgba(255, 255, 255, 0.72);
+      --glass-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.90),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.35),
+        inset 1px 0 1px rgba(255, 255, 255, 0.48),
+        0 10px 32px rgba(15, 23, 42, 0.08),
+        0 2px 8px rgba(15, 23, 42, 0.04);
+      --glass-shadow-hover:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.48),
+        inset 1px 0 1px rgba(255, 255, 255, 0.62),
+        0 18px 42px rgba(15, 23, 42, 0.12),
+        0 4px 12px rgba(59, 130, 246, 0.08);
+      --glass-specular: rgba(255, 255, 255, 0.72);
+      --glass-irid-a: rgba(255, 255, 255, 0.95);
+      --glass-irid-b: rgba(147, 197, 253, 0.65);
+      --glass-irid-c: rgba(196, 181, 253, 0.65);
+      --accent: #0066cc;
+      --accent-soft: rgba(0, 102, 204, 0.12);
+      --icon-bg-ach: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(147, 197, 253, 0.36));
+      --icon-bg-quest: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(253, 230, 138, 0.42));
+      --icon-color-ach: #0369a1;
+      --icon-color-quest: #b45309;
+      --progress-pill-bg: rgba(34, 197, 94, 0.16);
+      --progress-pill-text: #15803d;
+      --progress-pill-border: rgba(34, 197, 94, 0.28);
+      --toast-bg: rgba(255, 255, 255, 0.74);
+      --toast-text: #0f172a;
+      color-scheme: light;
+    }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                /* macOS Dark mode strict grayscale hierarchy */
-                --bg: #000000;
-                --text: #f5f5f7;
-                --text-muted: #86868b;
-                --card-bg: #1c1c1e;
-                --card-hover: #2c2c2e;
-                --border: rgba(255, 255, 255, 0.1);
-                --accent: #2997ff;
-                --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-                --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3);
-                color-scheme: dark;
-            }
-        }
+    [data-theme="dark"] {
+      --bg: #04050a;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --blob-a: rgba(56, 128, 255, 0.28);
+      --blob-b: rgba(124, 92, 255, 0.30);
+      --blob-c: rgba(34, 211, 238, 0.20);
+      --ribbon: rgba(255, 255, 255, 0.08);
+      --glass-bg: rgba(28, 30, 38, 0.48);
+      --glass-bg-hover: rgba(38, 42, 54, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-shadow:
+        inset 0 1px 0.8px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.08),
+        inset 1px 0 1px rgba(255, 255, 255, 0.12),
+        0 14px 38px rgba(0, 0, 0, 0.55),
+        0 2px 10px rgba(0, 0, 0, 0.35);
+      --glass-shadow-hover:
+        inset 0 1.2px 1px rgba(255, 255, 255, 0.38),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+        inset 1px 0 1px rgba(255, 255, 255, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(96, 165, 250, 0.16);
+      --glass-specular: rgba(255, 255, 255, 0.22);
+      --glass-irid-a: rgba(255, 255, 255, 0.52);
+      --glass-irid-b: rgba(96, 165, 250, 0.45);
+      --glass-irid-c: rgba(167, 139, 250, 0.48);
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.18);
+      --icon-bg-ach: linear-gradient(145deg, rgba(96, 165, 250, 0.28), rgba(167, 139, 250, 0.20));
+      --icon-bg-quest: linear-gradient(145deg, rgba(251, 191, 36, 0.26), rgba(167, 139, 250, 0.16));
+      --icon-color-ach: #93c5fd;
+      --icon-color-quest: #fcd34d;
+      --progress-pill-bg: rgba(52, 211, 153, 0.18);
+      --progress-pill-text: #6ee7b7;
+      --progress-pill-border: rgba(52, 211, 153, 0.30);
+      --toast-bg: rgba(28, 30, 38, 0.72);
+      --toast-text: #f8fafc;
+      color-scheme: dark;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 60px 20px;
-            line-height: 1.6;
-            min-height: 100vh;
-            box-sizing: border-box;
-            transition: background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1), color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-            -webkit-font-smoothing: antialiased;
-        }
+    @media (prefers-color-scheme: dark) {
+      [data-theme="auto"] {
+        --bg: #04050a;
+        --text: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --blob-a: rgba(56, 128, 255, 0.28);
+        --blob-b: rgba(124, 92, 255, 0.30);
+        --blob-c: rgba(34, 211, 238, 0.20);
+        --ribbon: rgba(255, 255, 255, 0.08);
+        --glass-bg: rgba(28, 30, 38, 0.48);
+        --glass-bg-hover: rgba(38, 42, 54, 0.58);
+        --glass-border: rgba(255, 255, 255, 0.18);
+        --glass-shadow:
+          inset 0 1px 0.8px rgba(255, 255, 255, 0.28),
+          inset 0 -1px 1.5px rgba(255, 255, 255, 0.08),
+          inset 1px 0 1px rgba(255, 255, 255, 0.12),
+          0 14px 38px rgba(0, 0, 0, 0.55),
+          0 2px 10px rgba(0, 0, 0, 0.35);
+        --glass-shadow-hover:
+          inset 0 1.2px 1px rgba(255, 255, 255, 0.38),
+          inset 0 -1px 2px rgba(255, 255, 255, 0.12),
+          inset 1px 0 1px rgba(255, 255, 255, 0.18),
+          0 20px 50px rgba(0, 0, 0, 0.65),
+          0 0 28px rgba(96, 165, 250, 0.16);
+        --glass-specular: rgba(255, 255, 255, 0.22);
+        --glass-irid-a: rgba(255, 255, 255, 0.52);
+        --glass-irid-b: rgba(96, 165, 250, 0.45);
+        --glass-irid-c: rgba(167, 139, 250, 0.48);
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.18);
+        --icon-bg-ach: linear-gradient(145deg, rgba(96, 165, 250, 0.28), rgba(167, 139, 250, 0.20));
+        --icon-bg-quest: linear-gradient(145deg, rgba(251, 191, 36, 0.26), rgba(167, 139, 250, 0.16));
+        --icon-color-ach: #93c5fd;
+        --icon-color-quest: #fcd34d;
+        --progress-pill-bg: rgba(52, 211, 153, 0.18);
+        --progress-pill-text: #6ee7b7;
+        --progress-pill-border: rgba(52, 211, 153, 0.30);
+        --toast-bg: rgba(28, 30, 38, 0.72);
+        --toast-text: #f8fafc;
+        color-scheme: dark;
+      }
+    }
 
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+    * { box-sizing: border-box; }
 
-        h1 {
-            font-size: 2.25rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 40px;
-            text-align: center;
-            letter-spacing: -0.5px;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 28px 20px 60px;
+      line-height: 1.55;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .tool-list {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+    .lg-svg-defs {
+      position: fixed;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
 
-        .tool-card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            text-decoration: none;
-            color: var(--text);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-            position: relative;
-            overflow: hidden;
-        }
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+    }
+    .blob-1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -12%;
+      left: 8%;
+      background: var(--blob-a);
+      animation: driftA 22s ease-in-out infinite alternate;
+    }
+    .blob-2 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 540px;
+      max-height: 540px;
+      top: 14%;
+      right: 4%;
+      background: var(--blob-b);
+      animation: driftB 26s ease-in-out infinite alternate;
+    }
+    .blob-3 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 480px;
+      max-height: 480px;
+      bottom: -14%;
+      left: 30%;
+      background: var(--blob-c);
+      animation: driftC 24s ease-in-out infinite alternate;
+    }
+    @keyframes driftA {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, 28px) scale(1.08); }
+    }
+    @keyframes driftB {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-36px, 34px) scale(1.06); }
+    }
+    @keyframes driftC {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.07); }
+    }
 
-        .tool-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-            background-color: var(--card-hover);
-            border-color: var(--border);
-        }
+    .ambient-ribbons {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.7;
+    }
 
-        .tool-card:active {
-            transform: scale(0.96);
-            transition: transform 0.1s cubic-bezier(0.25, 1, 0.5, 1);
-        }
+    .topbar {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
 
-        .card-content {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(26px) saturate(200%) brightness(1.05);
+      -webkit-backdrop-filter: blur(26px) saturate(200%) brightness(1.05);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.24s ease;
+    }
+    html.lg-refract .theme-btn {
+      backdrop-filter: url(#lg-pill) blur(14px) saturate(190%) brightness(1.06);
+    }
+    .theme-btn:hover {
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-1px);
+    }
+    .theme-btn:active {
+      transform: scale(0.92);
+      transition-duration: 0.08s;
+    }
 
-        .tool-title {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.2px;
-        }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      width: 100%;
+      margin: auto;
+      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+    }
 
-        .tool-desc {
-            font-size: 0.9375rem;
-            color: var(--text-muted);
-            margin: 0;
-        }
+    h1 {
+      font-size: clamp(2.1rem, 5.2vw, 2.85rem);
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 38px;
+      text-align: center;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
 
-        .card-arrow {
-            color: var(--text-muted);
-            opacity: 0.5;
-            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(8px);
+      animation: revealIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+    @keyframes revealIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
 
-        .tool-card:hover .card-arrow {
-            opacity: 1;
-            color: var(--accent);
-            transform: translateX(4px);
-        }
-    </style>
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tool-card {
+      --mx: 30%;
+      --my: 20%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 26px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      text-decoration: none;
+      color: var(--text);
+      backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
+      -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease;
+    }
+    html.lg-refract .tool-card {
+      backdrop-filter: url(#lg-card) blur(16px) saturate(190%) brightness(1.05);
+    }
+
+    .tool-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), var(--glass-specular), transparent 62%);
+      opacity: 0.22;
+      transition: opacity 0.32s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tool-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        var(--glass-irid-a) 0%,
+        var(--glass-irid-b) 35%,
+        transparent 56%,
+        var(--glass-irid-c) 100%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.32s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px) scale(1.008);
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-hover);
+    }
+    .tool-card:hover::before { opacity: 0.78; }
+    .tool-card:hover::after { opacity: 1; }
+    .tool-card:active {
+      transform: scale(0.985);
+      transition-duration: 0.08s;
+    }
+    .tool-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .card-icon {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--icon-bg-ach);
+      color: var(--icon-color-ach);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0.8px rgba(255, 255, 255, 0.65),
+        0 6px 16px rgba(15, 23, 42, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tool-card[data-tool="quest"] .card-icon {
+      background: var(--icon-bg-quest);
+      color: var(--icon-color-quest);
+    }
+    .tool-card:hover .card-icon {
+      transform: scale(1.06);
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--progress-pill-bg);
+      color: var(--progress-pill-text);
+      border: 1px solid var(--progress-pill-border);
+    }
+    .progress-pill[hidden] { display: none; }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .card-arrow {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.55);
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.25s ease,
+        background-color 0.25s ease;
+    }
+    .tool-card:hover .card-arrow {
+      color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateX(4px);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 100;
+      transform: translate(-50%, 16px) scale(0.94);
+      opacity: 0;
+      pointer-events: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      font-size: 13px;
+      font-weight: 500;
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    html.lg-refract .toast {
+      backdrop-filter: url(#lg-pill) blur(14px) saturate(190%);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 20px 16px 40px; }
+      h1 { margin-bottom: 28px; }
+      .tool-card { padding: 18px 20px; gap: 14px; border-radius: 22px; }
+      .card-icon { width: 48px; height: 48px; border-radius: 14px; }
+      .card-arrow { width: 32px; height: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blob { animation: none; }
+      .reveal { opacity: 1; transform: none; filter: none; animation: none; }
+      .tool-card, .tool-card::before, .tool-card::after, .card-icon, .card-arrow, .theme-btn, .toast {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>鸣潮辅助工具合集</h1>
-        <div class="tool-list">
-            <a href="/achievement/" class="tool-card">
-                <div class="card-content">
-                    <span class="tool-title">成就统计工具</span>
-                    <p class="tool-desc">离线成就勾选页面</p>
-                </div>
-                <div class="card-arrow">
-                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </div>
-            </a>
-            <a href="/quest/" class="tool-card">
-                <div class="card-content">
-                    <span class="tool-title">任务统计工具</span>
-                    <p class="tool-desc">离线任务勾选页面</p>
-                </div>
-                <div class="card-arrow">
-                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </div>
-            </a>
+  <svg class="lg-svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="lg-card" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgCardMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="20" xChannelSelector="R" yChannelSelector="G" result="disp" />
+      </filter>
+      <filter id="lg-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lgPillMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" result="disp" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <svg class="ambient-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path d="M-80 640 C 320 420, 620 760, 1080 510 S 1380 310, 1540 380" fill="none" stroke="var(--ribbon)" stroke-width="56" stroke-linecap="round" />
+      <path d="M-60 220 C 340 380, 680 90, 1040 240 S 1340 430, 1520 260" fill="none" stroke="var(--ribbon)" stroke-width="34" stroke-linecap="round" opacity="0.65" />
+    </svg>
+  </div>
+
+  <div class="topbar">
+    <button id="themeBtn" class="theme-btn" type="button" title="切换主题" aria-label="切换主题"></button>
+  </div>
+
+  <main class="container">
+    <h1 class="reveal" style="--i: 0">鸣潮辅助工具合集</h1>
+
+    <section class="tool-list" aria-label="工具列表">
+      <a href="/achievement/" class="tool-card reveal" style="--i: 1" data-tool="achievement">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
         </div>
-    </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="tool-title">成就统计工具</span>
+            <span class="progress-pill" id="achProgressPill" hidden></span>
+          </div>
+          <p class="tool-desc">离线成就勾选页面</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </a>
+
+      <a href="/quest/" class="tool-card reveal" style="--i: 2" data-tool="quest">
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="tool-title">任务统计工具</span>
+            <span class="progress-pill" id="questProgressPill" hidden></span>
+          </div>
+          <p class="tool-desc">离线任务勾选页面</p>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    function buildDisplacementMap(w, h, bevelRatio) {
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      const d = img.data;
+      const bx = Math.max(4, w * bevelRatio);
+      const by = Math.max(4, h * bevelRatio);
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const dxLeft = x / bx;
+          const dxRight = (w - 1 - x) / bx;
+          const dyTop = y / by;
+          const dyBottom = (h - 1 - y) / by;
+
+          let nx = 0;
+          let ny = 0;
+          if (dxLeft < 1) nx -= Math.pow(1 - dxLeft, 2);
+          if (dxRight < 1) nx += Math.pow(1 - dxRight, 2);
+          if (dyTop < 1) ny -= Math.pow(1 - dyTop, 2);
+          if (dyBottom < 1) ny += Math.pow(1 - dyBottom, 2);
+
+          const len = Math.hypot(nx, ny);
+          if (len > 1) {
+            nx /= len;
+            ny /= len;
+          }
+
+          const idx = (y * w + x) * 4;
+          d[idx] = Math.round(128 + nx * 120);
+          d[idx + 1] = Math.round(128 + ny * 120);
+          d[idx + 2] = 128;
+          d[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return canvas.toDataURL('image/png');
+    }
+
+    function initLiquidGlassRefraction() {
+      const isChromium =
+        typeof CSS !== 'undefined' &&
+        CSS.supports('backdrop-filter', 'blur(1px)') &&
+        /Chrome|Chromium|Edg/.test(navigator.userAgent) &&
+        !/Firefox/.test(navigator.userAgent);
+      if (!isChromium) return;
+
+      const cardMapEl = document.getElementById('lgCardMap');
+      const pillMapEl = document.getElementById('lgPillMap');
+      if (!cardMapEl || !pillMapEl) return;
+
+      cardMapEl.setAttribute('href', buildDisplacementMap(160, 80, 0.14));
+      pillMapEl.setAttribute('href', buildDisplacementMap(120, 60, 0.24));
+      document.documentElement.classList.add('lg-refract');
+    }
+    initLiquidGlassRefraction();
+
+    const THEME_SHARED_KEY = 'ww_theme_v1';
+    const THEME_ACH_KEY = 'ww_achievement_theme_v1';
+    const THEME_QUEST_KEY = 'ww_quest_theme_v1';
+    const THEME_CYCLE = ['auto', 'light', 'dark'];
+    const THEME_LABELS = { auto: '主题：跟随系统', light: '主题：浅色', dark: '主题：深色' };
+    const THEME_ICONS = {
+      auto: `<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`,
+      light: `<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`,
+      dark: `<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`,
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function getTheme() {
+      try {
+        return (
+          localStorage.getItem(THEME_SHARED_KEY) ||
+          localStorage.getItem(THEME_ACH_KEY) ||
+          localStorage.getItem(THEME_QUEST_KEY) ||
+          'auto'
+        );
+      } catch {
+        return 'auto';
+      }
+    }
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('themeBtn');
+      btn.innerHTML = THEME_ICONS[theme] || THEME_ICONS.auto;
+      btn.title = THEME_LABELS[theme] || '切换主题';
+      try {
+        localStorage.setItem(THEME_SHARED_KEY, theme);
+        localStorage.setItem(THEME_ACH_KEY, theme);
+        localStorage.setItem(THEME_QUEST_KEY, theme);
+      } catch {}
+    }
+
+    applyTheme(getTheme());
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const cur = getTheme();
+      const next = THEME_CYCLE[(THEME_CYCLE.indexOf(cur) + 1) % THEME_CYCLE.length];
+      applyTheme(next);
+      showToast(THEME_LABELS[next]);
+    });
+
+    document.querySelectorAll('.tool-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+
+    function loadProgressPill(storageKey, pillId) {
+      try {
+        const pill = document.getElementById(pillId);
+        if (!pill) return;
+        const raw = localStorage.getItem(storageKey);
+        if (!raw) {
+          pill.hidden = true;
+          return;
+        }
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr) || arr.length === 0) {
+          pill.hidden = true;
+          return;
+        }
+        pill.textContent = `已完成 ${arr.length} 项`;
+        pill.hidden = false;
+      } catch {}
+    }
+
+    loadProgressPill('ww_achievement_completed_v1', 'achProgressPill');
+    loadProgressPill('wuwa_quest_completed', 'questProgressPill');
+
+    window.addEventListener('pageshow', () => {
+      applyTheme(getTheme());
+      loadProgressPill('ww_achievement_completed_v1', 'achProgressPill');
+      loadProgressPill('wuwa_quest_completed', 'questProgressPill');
+    });
+  </script>
 </body>
 </html>
